@@ -64,6 +64,7 @@ go build -ldflags "-X main.version=$(git describe --tags --dirty --always | sed 
 - [Chocolatey](./chocolatey.md) (`Windows`)
 - [COPR](./copr.md) (`Linux`)
 - [GitHub CLI](./gh.md) (`Linux`, `macOS`, `Windows`, `FreeBSD`)
+- [mise](./mise.md) (`Linux`, `macOS`, `Windows`)
 - [Nix/NixOS](./nix.md) (`Linux`, `macOS`)
 - [MacPorts](./macports.md) (`macOS`)
 - [Scoop](./scoop.md) (`Windows`)
