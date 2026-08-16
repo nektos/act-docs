@@ -9,6 +9,7 @@
   - [Homebrew](./installation/homebrew.md)
   - [MacPorts](./installation/macports.md)
   - [Nix](./installation/nix.md)
+  - [pkg.haus](./installation/pkghaus.md)
   - [Scoop](./installation/scoop.md)
   - [WinGet](./installation/winget.md)
 - [Usage guide](./usage/index.md)
