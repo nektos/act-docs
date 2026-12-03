@@ -83,6 +83,24 @@ act -W '.github/workflows/checks.yml'
 
 > This example will run **all jobs** in `.github/workflows/checks.yml` workflow file but only if its trigger event is `push`
 
+### Validating workflows without running them
+
+`--validate` checks every workflow file against the Actions schema and exits, without pulling images or starting containers:
+
+```shell=sh
+act --validate
+```
+
+It exits `0` when all workflows are valid and `1` when any of them is not, which makes it usable as a pre-commit hook or a CI gate:
+
+```shell=sh
+act --validate || echo "fix the workflow files before pushing"
+```
+
+This is the cheapest way to catch a malformed workflow. A Docker daemon is not required, so it works on a machine that cannot run the workflows themselves.
+
+Note the difference from `-n`/`--dryrun`: dry-run also validates, but it still resolves the runner image, so it needs a Docker connection and asks you to pick an image on first use. Use `--validate` when you only want the schema check.
+
 ## Jobs
 
 > By default `act` will run **all jobs** in **all workflows** that are triggered by `push` event
