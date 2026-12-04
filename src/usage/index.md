@@ -91,10 +91,10 @@ act -W '.github/workflows/checks.yml'
 act --validate
 ```
 
-It exits `0` when all workflows pass the default schema check and `1` when any of them does not, which makes it usable as a pre-commit hook or a CI gate. The default check does not require an `on` key, so a workflow with no trigger still passes; add `--strict` to require one:
+It exits `0` when all workflows pass the default schema check and `1` when any of them does not, which makes it usable as a pre-commit hook or a CI gate. The default check does not require an `on` key, so a workflow with no trigger still passes; the gate example uses `--strict` so a missing trigger fails it too:
 
 ```shell=sh
-act --validate || { echo "fix the workflow files before pushing"; exit 1; }
+act --validate --strict || { echo "fix the workflow files before pushing"; exit 1; }
 ```
 
 This is the cheapest way to catch a malformed workflow. A Docker daemon is not required, so it works on a machine that cannot run the workflows themselves.
